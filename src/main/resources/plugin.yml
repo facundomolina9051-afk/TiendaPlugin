@@ -1,0 +1,24 @@
+name: TiendaPlugin
+version: '1.0'
+main: com.ejemplo.tiendaplugin.TiendaPlugin
+api-version: '26.3'
+depend: [Vault]
+commands:
+  shop:
+    description: Abre el menu de la tienda
+    aliases: [tienda]
+    usage: /shop
+  sell:
+    description: Vende el item que tienes en la mano
+    usage: /sell
+  sellall:
+    description: Vende todos los items vendibles de tu inventario
+    usage: /sellall
+  tiendareload:
+    description: Recarga los precios de la tienda
+    usage: /tiendareload
+    permission: tiendaplugin.admin
+permissions:
+  tiendaplugin.admin:
+    description: Permite recargar TiendaPlugin
+    default: op
