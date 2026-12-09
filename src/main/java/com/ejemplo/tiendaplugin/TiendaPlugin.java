@@ -100,6 +100,7 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
         if (n.endsWith("_CONCRETE_POWDER")) return "cemento";
         if (n.contains("GLASS")) return "vidrio";
         if (n.endsWith("_BED")) return "camas";
+        if (n.equals("NETHERITE_BLOCK")) return "netherite-bloque";
         if (n.contains("NETHERITE") || n.equals("ANCIENT_DEBRIS")) return "netherite";
         if (n.contains("DIAMOND") || n.contains("EMERALD") || n.contains("GOLD")) return "minerales-raros";
         if (esMineral(n)) return "minerales";
@@ -108,8 +109,22 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
         return null;
     }
 
-    private double getCompra(Material m) { String c = clavePrecio(m); return c == null ? -1 : getConfig().getDouble("precios." + c + ".compra", -1); }
-    private double getVenta(Material m) { String c = clavePrecio(m); return c == null ? -1 : getConfig().getDouble("precios." + c + ".venta", -1); }
+    private double getCompra(Material m) {
+        String c = clavePrecio(m);
+        if (c == null) return -1;
+        double base = getConfig().getDouble("precios." + c + ".compra", -1);
+        if (base > 0 && esMineral(m.name()) && m.name().endsWith("_BLOCK") && !m.name().equals("NETHERITE_BLOCK")) return base * 9;
+        return base;
+    }
+
+    private double getVenta(Material m) {
+        String c = clavePrecio(m);
+        if (c == null) return -1;
+        double base = getConfig().getDouble("precios." + c + ".venta", -1);
+        if (base > 0 && esMineral(m.name()) && m.name().endsWith("_BLOCK") && !m.name().equals("NETHERITE_BLOCK")) return base * 9;
+        return base;
+    }
+
     private String color(String t) { return ChatColor.translateAlternateColorCodes('&', t); }
 
     private ItemStack boton(Material mat, int cant, String nombre, String... lore) {
