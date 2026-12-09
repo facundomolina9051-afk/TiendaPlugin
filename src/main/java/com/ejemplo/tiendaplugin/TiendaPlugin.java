@@ -25,6 +25,15 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
         "HONEY_BLOCK","HONEYCOMB_BLOCK","EGG","MILK_BUCKET","BONE_MEAL","SWEET_BERRIES","GLOW_BERRIES"
     );
 
+    private static final Set<String> MINERALES_LISTA = Set.of(
+        "COAL","CHARCOAL","COAL_BLOCK","RAW_COPPER","COPPER_INGOT","COPPER_BLOCK",
+        "RAW_IRON","IRON_INGOT","IRON_BLOCK","RAW_GOLD","GOLD_INGOT","GOLD_BLOCK",
+        "REDSTONE","REDSTONE_BLOCK","LAPIS_LAZULI","LAPIS_BLOCK",
+        "DIAMOND","DIAMOND_BLOCK","EMERALD","EMERALD_BLOCK",
+        "QUARTZ","QUARTZ_BLOCK","AMETHYST_SHARD","AMETHYST_BLOCK",
+        "ANCIENT_DEBRIS","NETHERITE_SCRAP","NETHERITE_INGOT","NETHERITE_BLOCK"
+    );
+
     @Override
     public void onEnable() {
         if (!setupEconomy()) { getServer().getPluginManager().disablePlugin(this); return; }
@@ -43,7 +52,8 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
 
     private void cargarCategorias() {
         List<Material> madera = new ArrayList<>(), lanas = new ArrayList<>(), concreto = new ArrayList<>(),
-                cemento = new ArrayList<>(), vidrio = new ArrayList<>(), camas = new ArrayList<>(), granja = new ArrayList<>();
+                cemento = new ArrayList<>(), vidrio = new ArrayList<>(), camas = new ArrayList<>(),
+                granja = new ArrayList<>(), minerales = new ArrayList<>();
         for (Material mat : Material.values()) {
             if (!mat.isItem() || mat.isLegacy()) continue;
             String n = mat.name();
@@ -53,10 +63,12 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
             else if (n.endsWith("_CONCRETE_POWDER")) cemento.add(mat);
             else if (n.equals("GLASS") || n.endsWith("_STAINED_GLASS") || n.equals("GLASS_PANE") || n.endsWith("_STAINED_GLASS_PANE")) vidrio.add(mat);
             else if (n.endsWith("_BED")) camas.add(mat);
+            else if (esMineral(n)) minerales.add(mat);
             else if (esGranja(mat)) granja.add(mat);
         }
         categorias.put("MADERA", madera); categorias.put("LANAS", lanas); categorias.put("CONCRETO", concreto);
-        categorias.put("CEMENTO", cemento); categorias.put("VIDRIO", vidrio); categorias.put("CAMAS", camas); categorias.put("GRANJA", granja);
+        categorias.put("CEMENTO", cemento); categorias.put("VIDRIO", vidrio); categorias.put("CAMAS", camas);
+        categorias.put("GRANJA", granja); categorias.put("MINERALES", minerales);
     }
 
     private boolean esMadera(String n) {
@@ -65,6 +77,10 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
             if (n.startsWith(t + "_STAIRS") || n.startsWith(t + "_SLAB")) return true;
         }
         return false;
+    }
+
+    private boolean esMineral(String n) {
+        return n.endsWith("_ORE") || MINERALES_LISTA.contains(n);
     }
 
     private boolean esGranja(Material mat) {
@@ -84,6 +100,9 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
         if (n.endsWith("_CONCRETE_POWDER")) return "cemento";
         if (n.contains("GLASS")) return "vidrio";
         if (n.endsWith("_BED")) return "camas";
+        if (n.contains("NETHERITE") || n.equals("ANCIENT_DEBRIS")) return "netherite";
+        if (n.contains("DIAMOND") || n.contains("EMERALD") || n.contains("GOLD")) return "minerales-raros";
+        if (esMineral(n)) return "minerales";
         if (mat.isEdible()) return "comida";
         if (n.endsWith("_SEEDS") || GRANJA_EXTRA.contains(n)) return "granja";
         return null;
@@ -115,6 +134,7 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
         inv.setItem(14, boton(Material.GLASS, 1, "&3&lVidrios y Paneles", "&7Clic para abrir"));
         inv.setItem(15, boton(Material.RED_BED, 1, "&c&lCamas de Colores", "&7Clic para abrir"));
         inv.setItem(16, boton(Material.GOLDEN_CARROT, 1, "&a&lComidas y Granja", "&7Clic para abrir"));
+        inv.setItem(22, boton(Material.DIAMOND, 1, "&b&lMinerales", "&7Clic para abrir"));
         p.openInventory(inv);
     }
 
@@ -190,7 +210,7 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
             if (slot == 10) abrirCategoria(p, "MADERA", 1); else if (slot == 11) abrirCategoria(p, "LANAS", 1);
             else if (slot == 12) abrirCategoria(p, "CONCRETO", 1); else if (slot == 13) abrirCategoria(p, "CEMENTO", 1);
             else if (slot == 14) abrirCategoria(p, "VIDRIO", 1); else if (slot == 15) abrirCategoria(p, "CAMAS", 1);
-            else if (slot == 16) abrirCategoria(p, "GRANJA", 1);
+            else if (slot == 16) abrirCategoria(p, "GRANJA", 1); else if (slot == 22) abrirCategoria(p, "MINERALES", 1);
             return;
         }
 
