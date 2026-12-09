@@ -114,10 +114,7 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
                 || n.equals("ENCHANTED_GOLDEN_APPLE") || n.equals("CHORUS_FRUIT") || n.equals("OMINOUS_BOTTLE")) {
             return false;
         }
-        if (mat.isEdible() || n.endsWith("_SEEDS") || ITEMS_GRANJA_EXTRA.contains(n)) {
-            return true;
-        }
-        return false;
+        return mat.isEdible() || n.endsWith("_SEEDS") || ITEMS_GRANJA_EXTRA.contains(n);
     }
 
     private String obtenerClavePrecio(Material mat) {
@@ -224,3 +221,4 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void alClickTienda(InventoryClickEvent event) {
         String titulo = event.getView().getTitle();
+        String tituloPrincipal = color(getConfig().getString("titulo-menu", "&8&lTienda del Servidor"));
