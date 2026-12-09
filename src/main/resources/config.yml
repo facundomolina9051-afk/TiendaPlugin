@@ -1,0 +1,36 @@
+titulo-menu: "&8&lTienda del Servidor"
+
+precios:
+  troncos:
+    compra: 16.0
+    venta: 4.0
+  maderas:
+    compra: 8.0
+    venta: 2.0
+  escaleras:
+    compra: 10.0
+    venta: 2.5
+  slabs:
+    compra: 6.0
+    venta: 1.5
+  lanas:
+    compra: 12.0
+    venta: 3.0
+  concreto:
+    compra: 14.0
+    venta: 3.5
+  cemento:
+    compra: 10.0
+    venta: 2.5
+  vidrio:
+    compra: 12.0
+    venta: 3.0
+  camas:
+    compra: 50.0
+    venta: 10.0
+  comida:
+    compra: 15.0
+    venta: 3.0
+  granja:
+    compra: 10.0
+    venta: 2.0
