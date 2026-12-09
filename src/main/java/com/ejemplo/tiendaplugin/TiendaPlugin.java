@@ -91,6 +91,9 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
 
     private String clavePrecio(Material mat) {
         String n = mat.name();
+        if (n.endsWith("_SWORD") || n.endsWith("_AXE") || n.endsWith("_PICKAXE") || n.endsWith("_SHOVEL") || n.endsWith("_HOE")
+                || n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE") || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS")
+                || n.equals("BOW") || n.equals("CROSSBOW") || n.equals("SHIELD") || n.equals("TRIDENT") || n.equals("MACE")) return null;
         if (n.endsWith("_LOG") || n.endsWith("_WOOD") || n.endsWith("_STEM") || n.endsWith("_HYPHAE") || n.contains("BAMBOO_BLOCK")) return "troncos";
         if (n.endsWith("_PLANKS")) return "maderas";
         if (n.endsWith("_STAIRS")) return "escaleras";
@@ -100,10 +103,12 @@ public class TiendaPlugin extends JavaPlugin implements Listener {
         if (n.endsWith("_CONCRETE_POWDER")) return "cemento";
         if (n.contains("GLASS")) return "vidrio";
         if (n.endsWith("_BED")) return "camas";
-        if (n.equals("NETHERITE_BLOCK")) return "netherite-bloque";
-        if (n.contains("NETHERITE") || n.equals("ANCIENT_DEBRIS")) return "netherite";
-        if (n.contains("DIAMOND") || n.contains("EMERALD") || n.contains("GOLD")) return "minerales-raros";
-        if (esMineral(n)) return "minerales";
+        if (esMineral(n)) {
+            if (n.equals("NETHERITE_BLOCK")) return "netherite-bloque";
+            if (n.contains("NETHERITE") || n.equals("ANCIENT_DEBRIS")) return "netherite";
+            if (n.contains("DIAMOND") || n.contains("EMERALD") || n.contains("GOLD")) return "minerales-raros";
+            return "minerales";
+        }
         if (mat.isEdible()) return "comida";
         if (n.endsWith("_SEEDS") || GRANJA_EXTRA.contains(n)) return "granja";
         return null;
